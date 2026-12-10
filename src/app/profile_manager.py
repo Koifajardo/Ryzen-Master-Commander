@@ -82,16 +82,17 @@ class ProfileManager:
         # Add the power controls to the main layout
         layout.addLayout(power_controls_layout)
 
-        # Preset TDP buttons (15W and 25W)
+        # Preset TDP buttons (7W, 15W and 20W)
         preset_buttons_layout = QHBoxLayout()
-        btn_15w = QPushButton("15W")
-        btn_15w.setToolTip("Aplica 15W (boost y sostenido). Tctl 70°C.")
-        btn_15w.clicked.connect(lambda: self.apply_preset_tdp(15))
-        btn_25w = QPushButton("25W")
-        btn_25w.setToolTip("Aplica 25W (boost y sostenido). Tctl 70°C.")
-        btn_25w.clicked.connect(lambda: self.apply_preset_tdp(25))
-        preset_buttons_layout.addWidget(btn_15w)
-        preset_buttons_layout.addWidget(btn_25w)
+        for watts in (7, 15, 20):
+            btn = QPushButton(f"{watts}W")
+            btn.setToolTip(
+                f"Aplica {watts}W (boost y sostenido). Tctl 70°C."
+            )
+            btn.clicked.connect(
+                lambda _checked=False, w=watts: self.apply_preset_tdp(w)
+            )
+            preset_buttons_layout.addWidget(btn)
         layout.addLayout(preset_buttons_layout)
         
         # Collapsible Advanced Settings Section
@@ -245,8 +246,8 @@ class ProfileManager:
             self.profile_toggle_btn.setText("▼ Profile Management")
 
     def apply_preset_tdp(self, watts):
-        """Apply a preset TDP (15 or 25W) with tctl-temp 70°C. 25W uses --max-performance."""
-        use_max_performance = watts == 25
+        """Apply a preset TDP (7, 15 or 20W) with tctl-temp 70°C."""
+        use_max_performance = False
         profile = {
             "name": f"Preset {watts}W",
             "fast-limit": watts,
