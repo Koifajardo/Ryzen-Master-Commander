@@ -1,0 +1,10 @@
+{
+  "name": "low",
+  "fast-limit": 7,
+  "slow-limit": 7,
+  "slow-time": 0,
+  "tctl-temp": 0,
+  "apu-skin-temp": 0,
+  "max-performance": false,
+  "power-saving": false
+}
